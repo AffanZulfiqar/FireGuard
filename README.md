@@ -151,21 +151,10 @@ The project does not claim certified life-safety performance, guaranteed detecti
 ---
 
 ## 🎬 Video Demonstration
-
-<p align="center">
-  <a href="https://youtu.be/1SLCU02BgzA">
-    <img src="https://img.youtube.com/vi/1SLCU02BgzA/maxresdefault.jpg" alt="FireGuard Video Demo" width="80%">
-  </a>
-</p>
-
 <p align="center">
   <a href="https://youtu.be/1SLCU02BgzA"><strong>▶️ Watch FireGuard on YouTube</strong></a>
 </p>
 
 ---
 
-<p align="center">
-  <strong>🔥 FireGuard</strong><br>
-  <sub>AI-Powered Fire & Smoke Detection at the Edge</sub>
-</p>
 
