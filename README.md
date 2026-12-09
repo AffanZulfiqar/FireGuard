@@ -149,23 +149,39 @@ FireGuard/
 
 ## 🛠️ Getting Started
 
-1. Clone the repository:
+### Desktop control centre (Windows 10/11, Python 3.10+)
 
-   ```bash
-   git clone https://github.com/AffanZulfiqar/FireGuard.git
-   ```
+```powershell
+git clone https://github.com/AffanZulfiqar/FireGuard.git
+cd FireGuard
+python -m venv server\venv
+server\venv\Scripts\activate
+pip install -r server\requirements.txt
+python app.py
+```
 
-2. Open the project directory.
-3. Review the required dependencies and system requirements.
-4. Configure the server and edge components.
-5. Set the appropriate camera and detection settings.
-6. Follow the installation instructions for your target environment.
+The embedded server listens on port 8000 (API documentation at `http://localhost:8000/docs`). Settings, including the edge token, are changed in the application's Settings screen; there is no `.env` file.
 
-### NVIDIA Jetson Nano
+### NVIDIA Jetson Nano (JetPack 4.6.1)
 
-Refer to [**JETSON_SETUP_GUIDE.txt**](JETSON_SETUP_GUIDE.txt) for device-specific setup and deployment instructions.
+Follow `JETSON_SETUP_GUIDE.txt` to flash JetPack and install NVIDIA's CUDA-enabled PyTorch. Then:
 
----
+```bash
+git clone https://github.com/AffanZulfiqar/FireGuard.git
+cd FireGuard/edge
+pip install -r requirements.txt
+# Copy your trained weights to edge/best.pt (weights are not in the repository)
+# Edit config.yaml: server.url (ws://PC_IP:8000/ws/edge), server.token, cameras
+python main.py
+```
+
+The token in `edge/config.yaml` must match the edge token in the desktop Settings screen. The edge pipeline starts idle and begins monitoring when the desktop application connects. Never commit real camera credentials or tokens.
+
+### Testing on one PC (no Jetson)
+
+Run `start_background_edge.bat` to start the edge process on the same Windows machine, pointed at `ws://127.0.0.1:8000/ws/edge`. It needs a virtual environment at `edge\edge_venv` and `best.pt` in `edge\`.
+
+
 
 ## ⚠️ Limitations
 
