@@ -1,14 +1,14 @@
-
-
 # 🔥 FireGuard
 
 ### AI-Powered Fire & Smoke Detection at the Edge
 
-\<p align="center">   \<strong>Intelligent Detection • Edge Computing • Centralized Monitoring\</strong> \</p>
+<p align="center">
+  <strong>Intelligent Detection • Edge Computing • Centralized Monitoring</strong>
+</p>
 
-\<p align="center">   An academic research project exploring computer-vision-based fire and smoke detection using NVIDIA Jetson Nano and a centralized alert monitoring system. \</p>
-
-\<p align="center">   \<a href="[https://youtu.be/1SLCU02BgzA](https://youtu.be/1SLCU02BgzA)">\<strong>▶️ Watch Video Demo\</strong>\</a> \</p>
+<p align="center">
+  An academic research project exploring computer-vision-based fire and smoke detection using NVIDIA Jetson Nano and a centralized alert monitoring system.
+</p>
 
 ---
 
@@ -20,8 +20,8 @@ The project explores how computer vision can support early fire-event awareness 
 
 ## ✨ Key Features
 
-|            🔍 AI Detection            |       🖥️ Edge Computing      |     🚨 Alert Monitoring    |
-| :-----------------------------------: | :---------------------------: | :------------------------: |
+| 🔍 AI Detection | 🖥️ Edge Computing | 🚨 Alert Monitoring |
+|:---:|:---:|:---:|
 | Vision-based fire and smoke detection | NVIDIA Jetson Nano deployment | Centralized alert handling |
 
 - Configurable detection behavior
@@ -33,28 +33,30 @@ The project explores how computer vision can support early fire-event awareness 
 
 ## 🧠 Model Evaluation
 
-\<p align="center">   \<strong>Validation Performance\</strong> \</p>
+<p align="center">
+  <strong>Validation Performance</strong>
+</p>
 
-| Metric         |   Score   |
-| :------------- | :-------: |
-| **mAP\@50**    | **80.5%** |
-| **mAP\@50–95** | **51.9%** |
-| **Precision**  | **81.1%** |
-| **Recall**     | **74.4%** |
-| **F1-score**   | **77.6%** |
+| Metric | Score |
+|:---|:---:|
+| **mAP@50** | **80.5%** |
+| **mAP@50–95** | **51.9%** |
+| **Precision** | **81.1%** |
+| **Recall** | **74.4%** |
+| **F1-score** | **77.6%** |
 
-\<sub>Results are reported from the thesis evaluation. Refer to the thesis for evaluation methodology and class-specific definitions.\</sub>
+<sub>Results are reported from the thesis evaluation. Refer to the thesis for evaluation methodology and class-specific definitions.</sub>
 
 ### Training Configuration
 
-| Configuration       | Value                                       |
-| :------------------ | :------------------------------------------ |
-| Dataset             | Approximately 21,000 images                 |
-| Training            | 200 epochs                                  |
-| Optimizer           | SGD                                         |
-| Selected checkpoint | Epoch 167                                   |
-| Input image size    | 640 × 640                                   |
-| Dataset split       | 70% Training / 20% Validation / 10% Testing |
+| Configuration | Value |
+|:---|:---|
+| Dataset | Approximately 21,000 images |
+| Training | 200 epochs |
+| Optimizer | SGD |
+| Selected checkpoint | Epoch 167 |
+| Input image size | 640 × 640 |
+| Dataset split | 70% Training / 20% Validation / 10% Testing |
 
 ---
 
@@ -69,13 +71,16 @@ flowchart LR
     E --> F[Alert Review & Acknowledgment]
 ```
 
+
+---
+
 ## 🧪 Live Testing
 
 **Test period:** 21–22 April 2026
 
-| Test Observation    | Result |
-| :------------------ | :----: |
-| Alerts generated    | **18** |
+| Test Observation | Result |
+|:---|:---:|
+| Alerts generated | **18** |
 | Alerts acknowledged | **18** |
 
 These results represent the documented test period and do not imply guaranteed performance in all environments.
@@ -84,12 +89,12 @@ These results represent the documented test period and do not imply guaranteed p
 
 ## ⚙️ Edge Deployment
 
-| Component         | Platform              |
-| :---------------- | :-------------------- |
-| Edge Hardware     | NVIDIA Jetson Nano    |
-| Software Platform | JetPack 4.6.1         |
-| Detection         | Computer Vision Model |
-| Monitoring        | Centralized Server    |
+| Component | Platform |
+|:---|:---|
+| Edge Hardware | NVIDIA Jetson Nano |
+| Software Platform | JetPack 4.6.1 |
+| Detection | Computer Vision Model |
+| Monitoring | Centralized Server |
 
 > FireGuard is a research prototype. No validated TensorRT deployment or quantified inference-latency benchmark is claimed.
 
@@ -120,7 +125,7 @@ FireGuard/
 
 ### NVIDIA Jetson Nano
 
-Refer to [**`JETSON_SETUP_GUIDE.txt`**](JETSON_SETUP_GUIDE.txt) for device-specific setup instructions.
+Refer to [**JETSON_SETUP_GUIDE.txt**](JETSON_SETUP_GUIDE.txt) for device-specific setup instructions.
 
 ---
 
@@ -147,9 +152,20 @@ The project does not claim certified life-safety performance, guaranteed detecti
 
 ## 🎬 Video Demonstration
 
-\<p align="center">   \<a href="[https://youtu.be/1SLCU02BgzA](https://youtu.be/1SLCU02BgzA)">     \<img src="[https://img.youtube.com/vi/1SLCU02BgzA/maxresdefault.jpg](https://img.youtube.com/vi/1SLCU02BgzA/maxresdefault.jpg)" alt="FireGuard Video Demo" width="80%">   \</a> \</p>
+<p align="center">
+  <a href="https://youtu.be/1SLCU02BgzA">
+    <img src="https://img.youtube.com/vi/1SLCU02BgzA/maxresdefault.jpg" alt="FireGuard Video Demo" width="80%">
+  </a>
+</p>
 
-\<p align="center">   \<a href="[https://youtu.be/1SLCU02BgzA](https://youtu.be/1SLCU02BgzA)">▶️ Watch FireGuard on YouTube\</a> \</p>
+<p align="center">
+  <a href="https://youtu.be/1SLCU02BgzA"><strong>▶️ Watch FireGuard on YouTube</strong></a>
+</p>
 
+---
 
+<p align="center">
+  <strong>🔥 FireGuard</strong><br>
+  <sub>AI-Powered Fire & Smoke Detection at the Edge</sub>
+</p>
 
