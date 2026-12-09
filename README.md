@@ -93,7 +93,7 @@ These results represent the documented test period and do not imply guaranteed p
 |:---|:---|
 | Edge Hardware | NVIDIA Jetson Nano |
 | Software Platform | JetPack 4.6.1 |
-| Detection | Computer Vision Model |
+| Detection | YOLO26s |
 | Monitoring | Centralized Server |
 
 > FireGuard is a research prototype. No validated TensorRT deployment or quantified inference-latency benchmark is claimed.
