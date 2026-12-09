@@ -1,3 +1,5 @@
+
+
 # 🔥 FireGuard
 
 ### AI-Powered Fire & Smoke Detection at the Edge
@@ -14,63 +16,81 @@
 
 ## 🚀 Overview
 
-FireGuard is an AI-based fire and smoke detection prototype designed to combine visual detection, edge computing, and alert monitoring into a unified system.
+FireGuard is an AI-powered fire and smoke detection prototype that integrates computer vision, edge computing, and centralized alert monitoring into a unified system.
 
-The project explores how computer vision can support early fire-event awareness through edge inference and centralized alert handling.
+The system performs object detection at the edge and transmits confirmed detection events to a central monitoring application, where operators can review and acknowledge alerts.
 
 ## ✨ Key Features
 
 | 🔍 AI Detection | 🖥️ Edge Computing | 🚨 Alert Monitoring |
 |:---:|:---:|:---:|
-| Vision-based fire and smoke detection | NVIDIA Jetson Nano deployment | Centralized alert handling |
+| Three-class object detection | NVIDIA Jetson Nano deployment | Centralized alert handling |
 
-- Configurable detection behavior
-- Alert acknowledgment workflow
-- Edge-to-server system architecture
-- Research-based evaluation and live testing
+- Fire, smoke, and other-class detection
+- Configurable detection thresholds and frame settings
+- Consecutive-frame alert confirmation
+- Snapshot and short-clip evidence capture
+- Centralized alert acknowledgment workflow
+- Edge-to-server communication
+- Camera management and monitoring
 
 ---
 
 ## 🧠 Model Evaluation
 
-<p align="center">
-  <strong>Validation Performance</strong>
-</p>
+**Validation Performance**
 
 | Metric | Score |
 |:---|:---:|
 | **mAP@50** | **80.5%** |
 | **mAP@50–95** | **51.9%** |
-| **Precision** | **81.1%** |
-| **Recall** | **74.4%** |
+| **Precision (class-averaged)** | **81.1%** |
+| **Recall (class-averaged)** | **74.4%** |
 | **F1-score** | **77.6%** |
 
-<sub>Results are reported from the thesis evaluation. Refer to the thesis for evaluation methodology and class-specific definitions.</sub>
+### Class-wise Average Precision
+
+| Detection Class | AP@50 |
+|:---|:---:|
+| Fire | 89.4% |
+| Smoke | 87.9% |
+| Other | 63.7% |
+
+<sub>Metrics are from the best validation checkpoint at epoch 167. Values are rounded from the thesis training results.</sub>
 
 ### Training Configuration
 
 | Configuration | Value |
 |:---|:---|
-| Dataset | Approximately 21,000 images |
-| Training | 200 epochs |
+| Model | Ultralytics YOLO26s |
+| Dataset | FireSmokeDataset-2 (Roboflow) |
+| Dataset size | Approximately 21,000 annotated images |
+| Detection classes | Fire, Smoke, Other |
+| Training epochs | 200 |
 | Optimizer | SGD |
-| Selected checkpoint | Epoch 167 |
-| Input image size | 640 × 640 |
-| Dataset split | 70% Training / 20% Validation / 10% Testing |
+| Best checkpoint | Epoch 167 |
+| Input resolution | 640 × 640 |
+| Dataset partition | 70% Training / 20% Validation / 10% Testing |
+
+<sub>The dataset partition follows the conventional split supplied with the dataset. Exact image counts per split were not separately recorded in the training artefacts.</sub>
 
 ---
 
 ## 🏗️ System Architecture
 
+The architecture follows an edge-to-application workflow, from camera input and local inference to centralized event storage and operator monitoring.
+
 ```mermaid
 flowchart LR
-    A[Camera Input] --> B[Edge Device]
-    B --> C[Fire & Smoke Detection]
-    C --> D[Detection Events]
-    D --> E[Central Monitoring Server]
-    E --> F[Alert Review & Acknowledgment]
+    A[Camera Input] --> B[NVIDIA Jetson Nano]
+    B --> C[YOLO26s Detection]
+    C --> D[Alert Confirmation]
+    D --> E[FastAPI Server]
+    E --> F[SQLite Database]
+    E --> G[PySide6 Monitoring Application]
+    F --> G
+    G --> H[Alert Review & Acknowledgment]
 ```
-
 
 ---
 
@@ -83,20 +103,32 @@ flowchart LR
 | Alerts generated | **18** |
 | Alerts acknowledged | **18** |
 
-These results represent the documented test period and do not imply guaranteed performance in all environments.
+These observations are based on the documented live test sessions and retained system records. They demonstrate end-to-end system operation during testing, not guaranteed performance in every environment or a formal external-operator trial.
 
 ---
 
 ## ⚙️ Edge Deployment
 
-| Component | Platform |
+| Component | Technology / Platform |
 |:---|:---|
 | Edge Hardware | NVIDIA Jetson Nano |
 | Software Platform | JetPack 4.6.1 |
-| Detection | YOLO26s |
-| Monitoring | Centralized Server |
+| Detection Model | Ultralytics YOLO26s |
+| Deep Learning Framework | PyTorch |
+| Communication | Token-authenticated WebSocket |
+| Backend | FastAPI |
+| Database | SQLite |
+| Desktop Application | PySide6 |
 
-> FireGuard is a research prototype. No validated TensorRT deployment or quantified inference-latency benchmark is claimed.
+### Alert Confirmation
+
+FireGuard uses temporal alert gating to reduce false alerts caused by isolated detections:
+
+- Requires **10 consecutive positive frames** by default before confirming an alert.
+- Enforces a **10-second per-camera cooldown** by default.
+- Both settings are configurable through the application.
+
+> FireGuard is a research prototype. A validated TensorRT deployment and quantified inference-latency benchmark are not claimed.
 
 ---
 
@@ -117,15 +149,21 @@ FireGuard/
 
 ## 🛠️ Getting Started
 
-1. Clone the repository.
-2. Review the required dependencies and system requirements.
-3. Configure the server and edge components.
-4. Set the appropriate camera and detection settings.
-5. Follow the installation instructions for your target environment.
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/AffanZulfiqar/FireGuard.git
+   ```
+
+2. Open the project directory.
+3. Review the required dependencies and system requirements.
+4. Configure the server and edge components.
+5. Set the appropriate camera and detection settings.
+6. Follow the installation instructions for your target environment.
 
 ### NVIDIA Jetson Nano
 
-Refer to [**JETSON_SETUP_GUIDE.txt**](JETSON_SETUP_GUIDE.txt) for device-specific setup instructions.
+Refer to [**JETSON_SETUP_GUIDE.txt**](JETSON_SETUP_GUIDE.txt) for device-specific setup and deployment instructions.
 
 ---
 
@@ -135,26 +173,35 @@ FireGuard is an academic research prototype and is **not a certified fire-safety
 
 It must not replace approved fire alarms, smoke detectors, or emergency response systems.
 
-The project does not claim certified life-safety performance, guaranteed detection in all environments, unlimited camera scalability, or verified sub-500-ms latency.
+The project does not claim:
+
+- Certified life-safety performance
+- Guaranteed detection in all environments
+- Unlimited camera scalability
+- Verified inference-latency performance
+- A validated TensorRT deployment
 
 ---
 
 ## 🔮 Future Work
 
 - Broader real-world validation
+- Improving detection of difficult distractor examples
 - Robustness across lighting and environmental conditions
-- Expanded multi-camera evaluation
-- Improved edge-device optimization
-- Enhanced audit and monitoring capabilities
+- TensorRT optimization and measured edge-device benchmarking
+- Expanded multi-camera and multi-site support
+- Enhanced security, authentication, and audit capabilities
 - Further model deployment improvements
 
 ---
 
 ## 🎬 Video Demonstration
+
 <p align="center">
-  <a href="https://youtu.be/1SLCU02BgzA"><strong>▶️ Watch FireGuard on YouTube</strong></a>
+  <a href="https://youtu.be/1SLCU02BgzA">
+    <strong>▶️ Watch FireGuard on YouTube</strong>
+  </a>
 </p>
 
 ---
-
 
